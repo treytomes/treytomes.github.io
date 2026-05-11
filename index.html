@@ -1,262 +1,821 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>The Stuff of Trey</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trey Tomes — Senior Software Engineer</title>
+    <meta name="description" content="Senior Software Engineer in Dallas, TX. Building AI systems, retro computing engines, and interactive WebGL graphics.">
+
+    <!-- Apply saved theme before first paint to prevent flash -->
+    <script>(function(){var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css" />
 </head>
-
 <body>
 
-<h1>The Stuff of Trey</h1>
-<sub>A place to put all of my random stuff.</sub>
+<!-- ── Nav ── -->
+<header id="site-nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-brand">Trey Tomes</a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="#projects">Projects</a>
+            <a href="#demos">Demos</a>
+            <a href="#resume">Resume</a>
+            <a href="#articles">Articles</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-end">
+            <div class="theme-toggle" role="group" aria-label="Color theme">
+                <button class="theme-btn" data-theme-val="system" title="System theme" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </button>
+                <button class="theme-btn" data-theme-val="light" title="Light mode" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button class="theme-btn" data-theme-val="dark" title="Dark mode" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+            <a href="https://github.com/treytomes" class="nav-cta" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+    </div>
+</header>
 
-<h2>Contents</h2>
-<div>
-    <ul>
-        <li><a href='#but_why'>But why?</a></li>
-        <li><a href='#pre-k-world'>Pre-K World</a></li>
-        <li><a href='#xor'>XOR</a></li>
-        <li><a href='#sin_plasma'>Sinusoidal Plasma</a></li>
-        <li><a href='#perlin_water'>Perlin Water</a></li>
-        <li><a href='#water_ripples'>Water Ripples</a></li>
-        <li><a href='#plasma_ripples'>Plasma Ripples</a></li>
-        <li><a href='#conway_life_4K'>Conway's Game of Life 4K</a></li>
-		<li><a href='#inspiration'>Inspirational References</a></li>
-        <li><a href='#donate'>Donate</a></li>
-    </ul>
-</div>
+<main>
 
-<h2><a id='but_why'>But why?</a></h2>
-<div>
-    <p>
-        Why go through all of this trouble?  Why not just use Unity?  Why does this site look so weird?
-    </p>
+    <!-- ── Hero ── -->
+    <section id="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-inner">
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Open to new opportunities
+            </div>
+            <h1 class="hero-name">Trey Tomes</h1>
+            <p class="hero-title">Senior Software Engineer</p>
+            <p class="hero-location">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Dallas, TX
+            </p>
+            <p class="hero-bio">
+                Building AI systems, retro computing engines, and interactive graphics experiments.
+                From LLM pipelines and RAG architectures to pixel-perfect 8-bit WebGL renderers —
+                I enjoy working close to the metal.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn-primary">View Projects</a>
+                <a href="#resume" class="btn-secondary">Resume</a>
+                <a href="https://github.com/treytomes" class="btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://treytomes.wordpress.com/" class="btn-ghost" target="_blank" rel="noopener">Blog ↗</a>
+            </div>
+        </div>
+    </section>
 
-    <p>
-        I enjoy putting together retro-pixel graphics games.  8-bit stuff.  That's surprisingly
-        hard to do with a tool like Unity.  Even modern tools designed for 2D game work expect
-        you to want a full 4K resolution with infinite colors and 1024x1024 sprites.  And the
-        resulting redistributable files are huge.  It's all overkill for what I enjoy.
-    </p>
+    <!-- ── Featured Projects ── -->
+    <section id="projects" class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <p class="section-sub">A curated selection from <a href="https://github.com/treytomes" target="_blank" rel="noopener">116 public repositories</a> — AI systems, tooling, and retro computing.</p>
+                </div>
+            </div>
+            <div class="project-grid">
 
-    <p>
-        I was previously working on a C++/SDL2 framework to build my games with,
-        but I can only build on Windows and Linux.  What about my Apple and Android
-        friends?  Luckily for us almost anything can run a website these days.  I'll be
-        creating a series of demo pages here, each hopefully a little more complex than the
-        one before.  Maybe in a couple of weeks we'll have some games to play here!
-    </p>
-</div>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 8v4l2 2"/><circle cx="19" cy="5" r="3"/></svg>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag tag-ai">AI</span>
+                            <span class="tag tag-lang">Electron</span>
+                            <span class="tag tag-lang">FastAPI</span>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="https://github.com/treytomes/local-assist" target="_blank" rel="noopener">local-assist</a></h3>
+                    <p class="project-desc">Local-first AI desktop assistant. Electron + React frontend over a FastAPI backend, running entirely on-device.</p>
+                    <a href="https://github.com/treytomes/local-assist" class="project-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </article>
 
-<h2><a id='pre-k-world'>Pre-K World</a></h2>
-<div>
-    <a href='games/pre-k-world/Pre-K%20World.html'>Take a look!</a>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag tag-ai">AI</span>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="https://github.com/treytomes/scout-llm" target="_blank" rel="noopener">scout-llm</a></h3>
+                    <p class="project-desc">Modular LLM architecture training experiment — exploring composable agent design and specialization patterns.</p>
+                    <a href="https://github.com/treytomes/scout-llm" class="project-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </article>
 
-    <p>
-        A work-in-progress, and also my first bit Godot project attempt.
-        I'm building this one for my daughter.
-    </p>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag tag-ai">AI</span>
+                            <span class="tag tag-lang">GCP</span>
+                            <span class="tag tag-lang">RAG</span>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="https://github.com/treytomes/google-fde-portfolio" target="_blank" rel="noopener">google-fde-portfolio</a></h3>
+                    <p class="project-desc">Google Cloud FDE IV portfolio — Vertex AI / Gemini RAG pipeline evaluated with the RAGAS framework.</p>
+                    <a href="https://github.com/treytomes/google-fde-portfolio" class="project-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </article>
 
-    <h3>Sources</h3>
-    <ul>
-        <li><a href='https://github.com/treytomes/pre-k-world'>Source code.</a></li>
-    </ul>
-</div>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag tag-tools">Tools</span>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="https://github.com/treytomes/code-pad" target="_blank" rel="noopener">code-pad</a></h3>
+                    <p class="project-desc">Cross-platform code scratchpad and rapid prototyping tool — LINQPad-inspired, language-agnostic.</p>
+                    <a href="https://github.com/treytomes/code-pad" class="project-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </article>
 
-<h2><a id='xor'>XOR</a></h2>
-<div>
-    <a href='games/xor.html'>Take a look!</a>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag tag-systems">Systems</span>
+                            <span class="tag tag-lang">C#</span>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="https://github.com/treytomes/ecma_basic" target="_blank" rel="noopener">ecma_basic</a></h3>
+                    <p class="project-desc">.NET implementation of the ECMA-55 and ECMA-116 BASIC standards. Most-starred repository in the portfolio.</p>
+                    <a href="https://github.com/treytomes/ecma_basic" class="project-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </article>
 
-    <p>
-        This is my first stab at a WebGL-based game framework.
-        No sound or input, but it has a render and update loop.
-        The big technical challenge here was being able to set a virtual resolution
-        and palette, along with fullscreen capability.  Making the canvas fill the
-        screen kept leading to smeared pixels due to unwanted smooth scaling.  I like my
-        pixels jagged.  The solution I found was to first render to a framebuffer, then
-        present that framebuffer to the canvas.  The palette and image data are merged
-        together in a fragment shader.
-    </p>
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag tag-systems">Systems</span>
+                        </div>
+                    </div>
+                    <h3 class="project-name"><a href="https://github.com/treytomes/iron_kernel" target="_blank" rel="noopener">iron_kernel</a></h3>
+                    <p class="project-desc">MiniScript running in a Morphic-style operating environment — microkernel architecture experiment.</p>
+                    <a href="https://github.com/treytomes/iron_kernel" class="project-link" target="_blank" rel="noopener">View on GitHub ↗</a>
+                </article>
 
-    <p>
-        I feel conflicted about using the TWGL library.  It seems to be well-maintained,
-        but since I'm working with 2D pixel graphics most of the functionality is probably
-        unnecessary bloat.  I think I'll be slowly working the dependency out of my code
-        in the coming weeks.
-    </p>
+            </div>
+            <div class="section-footer-center">
+                <a href="https://github.com/treytomes?tab=repositories" class="btn-ghost" target="_blank" rel="noopener">Browse all 116 repositories ↗</a>
+            </div>
+        </div>
+    </section>
 
-    <h3>Sources</h3>
-    <ul>
-        <li><a href='https://github.com/treytomes/treytomes.github.io/blob/main/games/xor.js'>Source code for the demo.</a></li>
-        <li><a href='https://stackoverflow.com/questions/19695658/emulating-palette-based-graphics-in-webgl-v-s-canvas-2d'>Emulating palette based graphics in WebGL v.s. Canvas 2D</a></li>
-        <li><a href='https://webgl2fundamentals.org/webgl/lessons/webgl-qna-how-to-get-pixelize-effect-in-webgl-.html'>How to get pixelize effect in webgl?</a></li>
-    </ul>
-</div>
+    <!-- ── WebGL Demos ── -->
+    <section id="demos" class="section section-tinted">
+        <div class="section-inner">
+            <h2 class="section-title">Interactive Demos</h2>
+            <p class="section-sub">Hand-rolled WebGL1 renderer — palette-indexed virtual framebuffer, two-pass CRT shader pipeline, zero dependencies.</p>
+            <div class="demo-grid">
 
-<h2><a id='sin_plasma'>Sinusoidal Plasma</a></h2>
-<div>
-    <a href='games/sin_plasma.html'>Take a look!</a>
+                <a href="games/pre-k-world/Pre-K%20World.html" class="demo-card">
+                    <div class="demo-card-play" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                    <div class="demo-name">Pre-K World</div>
+                    <div class="demo-desc">Godot game exported to WebAssembly</div>
+                </a>
+                <a href="games/xor.html" class="demo-card">
+                    <div class="demo-card-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    <div class="demo-name">XOR</div>
+                    <div class="demo-desc">Palette framebuffer, CRT scaling</div>
+                </a>
+                <a href="games/sin_plasma.html" class="demo-card">
+                    <div class="demo-card-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    <div class="demo-name">Sinusoidal Plasma</div>
+                    <div class="demo-desc">Sine-wave color cycling in HSV space</div>
+                </a>
+                <a href="games/perlin_water.html" class="demo-card">
+                    <div class="demo-card-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    <div class="demo-name">Perlin Water</div>
+                    <div class="demo-desc">Three Perlin noise implementations</div>
+                </a>
+                <a href="games/water_ripples.html" class="demo-card">
+                    <div class="demo-card-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    <div class="demo-name">Water Ripples</div>
+                    <div class="demo-desc">Interactive — click to splash</div>
+                </a>
+                <a href="games/plasma_ripples.html" class="demo-card">
+                    <div class="demo-card-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    <div class="demo-name">Plasma Ripples</div>
+                    <div class="demo-desc">Ripple waves distorting plasma</div>
+                </a>
+                <a href="games/conway_life_4K.html" class="demo-card">
+                    <div class="demo-card-play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+                    <div class="demo-name">Conway's Life 4K</div>
+                    <div class="demo-desc">Game of Life entirely in GLSL shaders</div>
+                </a>
 
-    <p>
-        Demo #2 is just a tiny bit more involved.  My sinusoidal plasma algorithm is based on
-        some C# code from years ago, that was based on a fragment shader from even further back.
-        The code could run a lot faster if I put everything inside of the fragment shader, but
-        doing it like this with pixel manipulation better suits my long-term goals.
-    </p>
+            </div>
+        </div>
+    </section>
 
-    <p>
-        If you're interested in seeing how this works, start with the onRender function's
-        loop over the x- and y-coordinates, then see how some math is being done to
-        combine the plasma_small and plasma_big results into a single color.  The hsv2rgb
-        function isn't strictly necessary for this algorithm, but I found that it looks
-        nicer than using just RGB.
-    </p>
+    <!-- ── Resume ── -->
+    <section id="resume" class="section">
+        <div class="section-inner">
+            <h2 class="section-title">Resume</h2>
 
-    <h3>Sources</h3>
-    <ul>
-        <li><a href='https://github.com/treytomes/treytomes.github.io/blob/main/games/sin_plasma.js'>Source code for the demo.</a></li>
-    </ul>
-</div>
+            <p class="resume-summary">Software engineer with 20+ years of professional experience, currently focused on applied LLM systems and AI platform engineering. I build production AI systems — an internal enterprise chatbot on AWS Bedrock, RAG pipelines, native database extensions, and a custom 50M-parameter language model trained from scratch using DPO — and I have an equally long career teaching and enabling others.</p>
 
-<h2><a id='perlin_water'>Perlin Water</a></h2>
-<div>
-    <a href='games/perlin_water.html'>Take a look!</a>
+            <div class="resume-layout">
+                <div class="resume-main">
 
-    <p>
-        This project was an exercise in how something can be mathematically correct and yet still wrong.
-        I went through 3 different Perlin Noise algorithms before I finally found one that works
-        efficiently in JavaScript.  The 1st algorithm is one I've used successfully for years,
-        but just doesn't work here.  It think the problem has something to do with how JavaScript
-        encodes floating-point number.  The 2nd algorithm worked great, aside from the fact that
-        it was too slow to actually be usable for anything.  Combining the first 2 algorithms kinda
-        worked, but I still had those weird floating-point errors.  The 3rd algorithm is one that
-        I found one a page targetting Lua and JavaScript solutions to the Perlin noise problem,
-        and was designed to be efficient more than correct.  Check out the source if you're
-        interested; I left all 3 algorithms in place so you can experience my pain with me.
-    </p>
+                    <div class="resume-block">
+                        <h3 class="resume-section-title">Experience</h3>
 
-    <h3>Sources</h3>
-    <ul>
-        <li><a href='https://github.com/treytomes/treytomes.github.io/blob/main/games/perlin_water.js'>Source code for the demo.</a></li>
-        <li><a href='http://cs.nyu.edu/~perlin/noise/'>Improved Noise reference implementation</a></li>
-        <li><a href='http://asserttrue.blogspot.com/2011/12/perlin-noise-in-javascript_31.html'>Perlin Noise in JavaScript</a></li>
-    </ul>
-</div>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">Senior Software Engineer</span>
+                                    <span class="resume-date">Sep 2024 – Present</span>
+                                </div>
+                                <div class="resume-company">City Electric Supply · Dallas, TX</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Authoring Terraform IaC to migrate Azure infrastructure into AWS App Services, translating an existing .NET Framework estate into cloud-native architecture.</li>
+                                <li>Leading infrastructure and code migration from Azure to AWS across multiple services, coordinating with application teams to sequence deployment safely.</li>
+                            </ul>
+                        </div>
 
-<h2><a id='water_ripples'>Water Ripples</a></h2>
-<div>
-    <a href='games/water_ripples.html'>Take a look!</a>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">Common Components Developer</span>
+                                    <span class="resume-date">Oct 2023 – Sep 2024</span>
+                                </div>
+                                <div class="resume-company">City Electric Supply · Dallas, TX</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Built the company's internal AI chatbot using AWS Bedrock with an event-driven architecture, giving every developer organization-wide access to LLM capabilities through a production-grade interface.</li>
+                                <li>Designed platform engineering tools using AWS and AI with the explicit goal of reducing cognitive load on other developers — accelerating delivery velocity across engineering teams.</li>
+                                <li>Trained the engineering organization on effective use of CodeWhisperer, translating model behavior and prompt strategy into practical guidance for non-specialist developers.</li>
+                                <li>Built a Node.js native extension in C++ for SQL Anywhere 17, enabling query access from the Node.js ecosystem to a previously isolated database server.</li>
+                            </ul>
+                        </div>
 
-    <p>
-        Finally, an example with some interaction!  When you load up this demo you will see
-        a black screen.  Switch to fullscreen and try clicking or pressing somewhere on the screen,
-        and you should get water ripples coming out of wherever you touch.
-    </p>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">WMS Developer</span>
+                                    <span class="resume-date">Sep 2020 – Jan 2024</span>
+                                </div>
+                                <div class="resume-company">City Electric Supply · Dallas, TX</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Partnered with a small cross-functional team to design, build, and launch the company's first AWS application in under four months — from zero cloud footprint to production.</li>
+                                <li>Modernized the warehouse management system front-end from Magento/jQuery to Laravel/Vue.</li>
+                                <li>Built C++ PHP and Node.js native extensions for warehouse printer access and SQL Anywhere database querying.</li>
+                            </ul>
+                        </div>
 
-    <p>
-        The hardest part of this project was probably dealing with the floating-point errors.
-        If you look around line 117 in the JavaScript you will see that I finally took anything
-        really small and chopped it down to 0.  Without that a really annoying static field would
-        build around the perimeter of the screen.
-    </p>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">Senior Software Developer</span>
+                                    <span class="resume-date">Apr 2019 – Sep 2020</span>
+                                </div>
+                                <div class="resume-company">Elliott Electric Supply · Nacogdoches, TX</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Managed software development projects end-to-end: scoping, work item generation, timeline planning, and developer workload coordination.</li>
+                                <li>Established UI and coding standards for the company's WPF application suite.</li>
+                                <li>Onboarded and mentored new developers.</li>
+                            </ul>
+                        </div>
 
-    <p>
-        The mouse interaction was interesting.  I added a convertPosition function to bootstrap.js
-        that uses the same viewport equations as the GL code to convert a real screen position
-        into a virtual screen position, and if you scan further down you can see in the
-        initialize function where I attach to the canvas event handlers.
-    </p>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">Software Developer</span>
+                                    <span class="resume-date">Jan 2016 – Apr 2019</span>
+                                </div>
+                                <div class="resume-company">Elliott Electric Supply · Nacogdoches, TX</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Migrated a legacy codebase from Alpha Basic to VB.NET/WPF/MVVM; built a custom MVVM control library for business requirements that standard frameworks didn't address.</li>
+                                <li>Wrote a LINQPad DB2 driver from scratch, giving the team queryable access to the production database during debugging.</li>
+                                <li>Built a high-level C# library for rich-text output to Citizen CLP label printers.</li>
+                            </ul>
+                        </div>
 
-    <p>
-        I've converted all of my previous demos to base themselves on the new GameCanvas class.
-        The GameCanvas class can take an optional HTML5 canvas as a parameter; if this is null
-        it'll just grab the first canvas it finds.  It also makes it simple to set the
-        screenWidth and screenHeight to whatever size you want.
-    </p>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">QA Analyst</span>
+                                    <span class="resume-date">Oct 2009 – Apr 2015</span>
+                                </div>
+                                <div class="resume-company">GuideStone Financial Resources · Dallas, TX</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Built automated test infrastructure using C# and Selenium for the insurance reenrollment system; reduced testing cycle from 3 months to 3 weeks, increased coverage from 20% to 100%.</li>
+                                <li>Automated social security death index lookups for annuity recipients, reducing an 8-hour weekly manual task to 1 hour.</li>
+                                <li>Designed and built the department's internal time-tracking system in ASP.NET MVC / C# / SQL Server.</li>
+                            </ul>
+                        </div>
 
-    <h3>Sources</h3>
-    <ul>
-        <li><a href='https://github.com/treytomes/treytomes.github.io/blob/main/games/water_ripples.js'>Source code for the demo.</a></li>
-    </ul>
-</div>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">Programmer Analyst</span>
+                                    <span class="resume-date">Mar 2007 – Oct 2009</span>
+                                </div>
+                                <div class="resume-company">GuideStone Financial Resources · Dallas, TX</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Wrote a C# PDF generation library based on the HTML DOM, simplifying new PDF output formats across the product.</li>
+                                <li>Developed C# / ASP.NET web applications for retirement fund and insurance management backed by SQL Server.</li>
+                            </ul>
+                        </div>
 
-<h2><a id='plasma_ripples'>Plasma Ripples</a></h2>
-<div>
-    <a href='games/plasma_ripples.html'>Take a look!</a>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">R&amp;D Engineer</span>
+                                    <span class="resume-date">Nov 2004 – Dec 2006</span>
+                                </div>
+                                <div class="resume-company">Epic Systems Corporation</div>
+                            </div>
+                            <ul class="resume-bullets">
+                                <li>Contributed to the Resolute Professional Billing System using Intersystems Caché (Mumps) server-side with ActiveX/VB6 GUI.</li>
+                                <li>Developed the self-pay discount module; participated in go-live support for a California hospital client.</li>
+                            </ul>
+                        </div>
 
-    <p>
-        This took a bit less time to put together, but I have really enjoyed the effect.
-        A slight adjustment to what I do with the xOffset and yOffset from the wave calculator
-        allowed me to merge it with the Sinusoidal Plasma demo.  Try clicking around on the
-        screen when it loads and you'll see wave distortions travelling across the plasma!
-    </p>
+                    </div>
 
-    <p>
-        I'm gonna have to figure out a way to do this at full resolution and color depth,
-        it's just too fun of an effect to pass up.
-    </p>
+                    <div class="resume-block">
+                        <h3 class="resume-section-title">Education</h3>
 
-    <h3>Sources</h3>
-    <ul>
-        <li><a href='https://github.com/treytomes/treytomes.github.io/blob/main/games/plasma_ripples.js'>Source code for the demo.</a></li>
-    </ul>
-</div>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">B.S. Mathematics &amp; Computer Science</span>
+                                    <span class="resume-date">2003</span>
+                                </div>
+                                <div class="resume-company">Hardin-Simmons University · Abilene, TX</div>
+                            </div>
+                        </div>
 
-<h2><a id='conway_life_4K'>Conway's Game of Life 4K</a></h2>
-<div>
-    <a href='games/conway_life_4K.html'>Take a look!</a>
+                        <div class="resume-entry">
+                            <div class="resume-entry-meta">
+                                <div class="resume-entry-header">
+                                    <span class="resume-role">Texas Academy of Math and Science</span>
+                                    <span class="resume-date">1998 – 2000</span>
+                                </div>
+                                <div class="resume-company">Early college high school program · University of North Texas</div>
+                            </div>
+                        </div>
 
-    <p>
-        I was inspired a bit by the Ant and Slime demo on the Coding Adventures YouTube channel.
-        In this example I wrote a version of Conway's Game of Life that is executed completely
-        in shaders.  In this case I have 2 shaders where the output of one feeds into the input
-        of the other.  The cells are split so that each color channel represents a simulation
-        that doesn't directly interact with the others.  I added a fade effect so that dead
-        cells slowly go to black instead of immediately turning off that I am pretty happy with.
-    </p>
+                    </div>
 
-    <p>
-        Because it runs completely in shaders I'm able to get good performance at a really
-        high resolution.  Eventually the simulation will run to a standstill and you'll
-        need to refresh your browser.
-    </p>
+                </div>
 
-    <p>
-        I'll probably come back to this one later.
-    </p>
+                <aside class="resume-sidebar">
+                    <div class="resume-block">
+                        <h3 class="resume-section-title">Skills</h3>
 
-    <h3>Sources</h3>
-    <ul>
-        <li><a href='https://github.com/treytomes/treytomes.github.io/blob/main/games/conway_life_4k.js'>Source code for the demo.</a></li>
-    </ul>
-</div>
+                        <div class="skill-group">
+                            <div class="skill-group-label">LLM / AI</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">AWS Bedrock</span>
+                                <span class="skill-tag">RAG pipelines</span>
+                                <span class="skill-tag">DPO fine-tuning</span>
+                                <span class="skill-tag">Prompt engineering</span>
+                                <span class="skill-tag">Agent architecture</span>
+                                <span class="skill-tag">Tool use</span>
+                            </div>
+                        </div>
 
-<h2><a id ='inspiration'>Inspirational Websites</a></h2>
-<div>
-	<p>
-		I just love the style of these sites.  I've sought to reproduce that style just a bit over on thise site.
-	</p>
-</div>
-<div>
-	<ul>
-		<li><a href='https://int10h.org/oldschool-pc-fonts/readme/'>The Ultimate Oldschool PC Font Pack</a></li>
-		<li><a href='https://sadconsole.com/'>SadConsole</a></li>
-	</ul>
-</div>
+                        <div class="skill-group">
+                            <div class="skill-group-label">Languages</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">C#</span>
+                                <span class="skill-tag">TypeScript</span>
+                                <span class="skill-tag">C / C++</span>
+                                <span class="skill-tag">SQL</span>
+                                <span class="skill-tag">PHP</span>
+                                <span class="skill-tag">Rust</span>
+                                <span class="skill-tag">GLSL</span>
+                            </div>
+                        </div>
 
-<h2><a id='donate'>Donate</a></h2>
-<div>
-    <p>
-        Buy your favorite computer programmer a cup of coffee! :-D
-        All donated funds will go towards the encouragement of producing more content for this site.
-    </p>
-</div>
-<div>
-    <form action="https://www.paypal.com/donate" method="post" target="_top">
-        <input type="hidden" name="hosted_button_id" value="JWKQ3HKCTVNWN" />
-        <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-        <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1" height="1" />
-    </form>
-</div>
+                        <div class="skill-group">
+                            <div class="skill-group-label">Cloud / Infra</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">AWS</span>
+                                <span class="skill-tag">Terraform</span>
+                                <span class="skill-tag">Docker</span>
+                                <span class="skill-tag">GitLab CI/CD</span>
+                                <span class="skill-tag">Azure DevOps</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-label">Frameworks</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">Node.js</span>
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Laravel / Vue</span>
+                                <span class="skill-tag">ASP.NET MVC</span>
+                                <span class="skill-tag">WPF / MVVM</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-group">
+                            <div class="skill-group-label">Graphics</div>
+                            <div class="skill-tags">
+                                <span class="skill-tag">WebGL</span>
+                                <span class="skill-tag">GLSL shaders</span>
+                                <span class="skill-tag">Godot</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resume-block">
+                        <h3 class="resume-section-title">Certifications</h3>
+                        <ul class="resume-bullets">
+                            <li>AWS Certified Cloud Practitioner (CLF-01) — Amazon Web Services, Oct 2022</li>
+                            <li>Deploying Applications with AWS CDK — A Cloud Guru, Oct 2022</li>
+                            <li>CSTP-A — International Institute for Software Testing</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Articles ── -->
+    <section id="articles" class="section section-tinted">
+        <div class="section-inner">
+            <h2 class="section-title">Articles</h2>
+            <p class="section-sub">Writing on AI, language models, retro computing, and game dev — published on <a href="https://dev.to/treytomes" target="_blank" rel="noopener">dev.to</a>, <a href="https://www.linkedin.com/in/treytomes/" target="_blank" rel="noopener">LinkedIn</a>, <a href="https://medium.com/@trey.tomes" target="_blank" rel="noopener">Medium</a>, and <a href="https://treytomes.wordpress.com/" target="_blank" rel="noopener">WordPress</a>.</p>
+            <div class="article-list">
+
+                <!-- Apr 30, 2026 -->
+                <a href="https://dev.to/treytomes/on-character-formation-and-identity-i71" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 30, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">On Character Formation and Identity</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 28, 2026 -->
+                <a href="https://dev.to/treytomes/dont-forget-to-say-please-2kk7" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 28, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">Don't forget to say "please".</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 21, 2026 -->
+                <a href="https://dev.to/treytomes/a-boy-and-his-dog-190e" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 21, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">A boy and his dog.</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 17, 2026 -->
+                <a href="https://dev.to/treytomes/once-upon-a-time-4dk3" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 17, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">Once upon a time...</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 13, 2026 -->
+                <a href="https://dev.to/treytomes/the-end-5go7" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 13, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">The end...?</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 12, 2026 -->
+                <a href="https://dev.to/treytomes/prediction-is-all-you-need-3bg0" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 12, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">Prediction is all you need.</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 11, 2026 -->
+                <a href="https://dev.to/treytomes/when-does-a-difference-engine-become-a-search-for-truth-jcf" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 11, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">When does a difference engine become a search for truth?</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 9, 2026 -->
+                <a href="https://dev.to/treytomes/one-day-theyll-have-secrets-3d7f" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 9, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">One day they'll have secrets...</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 8, 2026 -->
+                <a href="https://dev.to/treytomes/parenting-a-language-model-4ndd" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 8, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">"Parenting" a Language Model</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 5, 2026 -->
+                <a href="https://dev.to/treytomes/the-quest-for-a-new-creation-e5c" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 5, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">The Quest for a New Creation</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Feb 18, 2026 -->
+                <a href="https://dev.to/treytomes/virtually-bootstrapping-a-virtual-os-4158" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Feb 18, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">Virtually bootstrapping a virtual OS.</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Feb 13, 2026 -->
+                <a href="https://dev.to/treytomes/writing-an-operating-system-akd" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Feb 13, 2026</span>
+                    <span class="article-source source-devto">dev.to</span>
+                    <span class="article-title">Writing an "operating system"?</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Oct 10, 2024 -->
+                <a href="https://www.linkedin.com/pulse/augmenting-search-queries-rag-trey-tomes-e4tfc/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Oct 10, 2024</span>
+                    <span class="article-source source-li">linkedin</span>
+                    <span class="article-title">Augmenting Search Queries with RAG</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <a href="https://www.linkedin.com/pulse/llm-tool-use-aws-c-trey-tomes-nepve/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Oct 10, 2024</span>
+                    <span class="article-source source-li">linkedin</span>
+                    <span class="article-title">LLM Tool Use with AWS in C#</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <a href="https://www.linkedin.com/pulse/straightforward-vector-db-c-trey-tomes-s83qc/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Oct 10, 2024</span>
+                    <span class="article-source source-li">linkedin</span>
+                    <span class="article-title">Straightforward Vector DB in C#</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <a href="https://www.linkedin.com/pulse/optimizing-html-llm-consumption-trey-tomes-ichac/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Oct 10, 2024</span>
+                    <span class="article-source source-li">linkedin</span>
+                    <span class="article-title">Optimizing HTML for LLM Consumption</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Jun 3, 2024 -->
+                <a href="https://medium.com/@trey.tomes/managing-typescript-function-overloads-dc9b9274d5d1" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Jun 3, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">Managing TypeScript Function Overloads</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- May 20, 2024 -->
+                <a href="https://medium.com/@trey.tomes/the-flood-fill-algorithm-a984b559da02" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">May 20, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">The Flood Fill Algorithm</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- May 14, 2024 -->
+                <a href="https://medium.com/@trey.tomes/the-midpoint-ellipse-algorithm-d3c7442866da" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">May 14, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">The Midpoint Ellipse Algorithm</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- May 6, 2024 -->
+                <a href="https://medium.com/@trey.tomes/bresenhams-circle-algorithm-2153b32a0ecf" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">May 6, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">Bresenham's Circle Algorithm</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 30, 2024 -->
+                <a href="https://medium.com/@trey.tomes/bresenhams-line-algorithm-2dc69ee7dc15" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 30, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">Bresenham's Line Algorithm</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 29, 2024 -->
+                <a href="https://medium.com/@trey.tomes/generative-art-with-1d-automata-582b01716fdb" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 29, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">Generative Art With 1D Automata</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 26, 2024 -->
+                <a href="https://medium.com/@trey.tomes/sierpinskis-triforce-03c114e62238" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 26, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">Sierpinski's Triforce</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Apr 25, 2024 -->
+                <a href="https://medium.com/@trey.tomes/a-clean-canvas-for-retro-game-dev-03dd21dbf4e7" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Apr 25, 2024</span>
+                    <span class="article-source source-medium">medium</span>
+                    <span class="article-title">A Clean Canvas for Retro Game Dev</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Dec 15, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/12/15/nesrogue-part-3/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Dec 15, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">NESROGUE, part 3</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Dec 9, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/12/09/nesrogue-part-2/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Dec 9, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">NESROGUE, part 2</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Dec 8, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/12/08/nesrogue-part-1/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Dec 8, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">NESROGUE, part 1</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Dec 3, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/12/03/howto-windows-terminal-for-xampp/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Dec 3, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">HOWTO: Windows Terminal for XAMPP</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Feb 19, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/02/19/the-ray-tracer-challenge-pt-1/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Feb 19, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">The Ray Tracer Challenge, pt. 1</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Jan 15, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/01/15/converting-palettes-between-rgb-and-composite/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Jan 15, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">Converting palettes between RGB and Composite</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Jan 3, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/01/03/bringing-dawnbringer-to-the-color-computer-part-2/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Jan 3, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">Bringing DawnBringer to the Color Computer, part 2</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Jan 3, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/01/03/exec-from-vs-code-to-mess/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Jan 3, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">EXEC from VS Code to MESS</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Jan 2, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/01/02/bringing-dawnbringer-to-the-color-computer/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Jan 2, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">Bringing DawnBringer to the Color Computer</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+                <!-- Jan 2, 2020 -->
+                <a href="https://treytomes.wordpress.com/2020/01/02/gameboy-development-part-2-sound-channel-2/" class="article-item" target="_blank" rel="noopener">
+                    <span class="article-date">Jan 2, 2020</span>
+                    <span class="article-source source-wp">blog</span>
+                    <span class="article-title">Game Boy Development, Part 2: Sound Channel 2</span>
+                    <span class="article-arrow">↗</span>
+                </a>
+
+            </div>
+            <div class="section-footer-center">
+                <a href="https://dev.to/treytomes" class="btn-ghost" target="_blank" rel="noopener">dev.to ↗</a>
+                <a href="https://www.linkedin.com/in/treytomes/" class="btn-ghost" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <a href="https://medium.com/@trey.tomes" class="btn-ghost" target="_blank" rel="noopener">Medium ↗</a>
+                <a href="https://treytomes.wordpress.com/" class="btn-ghost" target="_blank" rel="noopener">WordPress ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section id="contact" class="section">
+        <div class="section-inner contact-section">
+            <div>
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-sub">Open to senior engineering roles, AI/ML positions, and interesting contract work.</p>
+            </div>
+            <div class="contact-links">
+                <a href="https://github.com/treytomes" class="contact-card" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12Z"/></svg>
+                    <div>
+                        <div class="contact-label">GitHub</div>
+                        <div class="contact-handle">@treytomes</div>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/treytomes/" class="contact-card" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    <div>
+                        <div class="contact-label">LinkedIn</div>
+                        <div class="contact-handle">linkedin.com/in/treytomes</div>
+                    </div>
+                </a>
+                <a href="https://medium.com/@trey.tomes" class="contact-card" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 1770 1000" fill="currentColor" aria-hidden="true"><circle cx="500" cy="500" r="500"/><ellipse cx="1230" cy="500" rx="270" ry="470"/><ellipse cx="1645" cy="500" rx="125" ry="440"/></svg>
+                    <div>
+                        <div class="contact-label">Medium</div>
+                        <div class="contact-handle">@trey.tomes</div>
+                    </div>
+                </a>
+                <a href="https://dev.to/treytomes" class="contact-card" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M120.12 208.29c-3.88-2.9-7.77-4.35-11.65-4.35H91.03v104.47h17.45c3.88 0 7.77-1.45 11.65-4.35 3.88-2.9 5.82-7.25 5.82-13.06v-69.65c-.01-5.8-1.96-10.16-5.83-13.06zM404.1 32H43.9C19.7 32 .06 51.59 0 75.8v360.4C.06 460.41 19.7 480 43.9 480h360.2c24.21 0 43.84-19.59 43.9-43.8V75.8c-.06-24.21-19.7-43.8-43.9-43.8zM154.2 291.19c0 18.81-11.61 47.31-48.36 47.25h-46.4V172.98h47.38c35.44 0 47.36 28.46 47.38 47.28v70.93zm100.68-88.66H201.6v38.42h32.57v29.57H201.6v38.41h53.29v29.57h-62.18c-11.16.29-20.44-8.53-20.72-19.69V193.7c-.27-11.15 8.56-20.41 19.71-20.69h63.19v29.52zm103.64 115.29c-13.2 30.75-36.85 24.63-47.44 0l-38.53-144.8h32.57l29.71 113.72 29.57-113.72h32.58l-38.46 144.8z"/></svg>
+                    <div>
+                        <div class="contact-label">dev.to</div>
+                        <div class="contact-handle">dev.to/treytomes</div>
+                    </div>
+                </a>
+                <a href="https://treytomes.wordpress.com/" class="contact-card" target="_blank" rel="noopener">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    <div>
+                        <div class="contact-label">Blog</div>
+                        <div class="contact-handle">treytomes.wordpress.com</div>
+                    </div>
+                </a>
+                <!--
+                <a href="mailto:you@example.com" class="contact-card">
+                    <svg class="contact-icon" ...></svg>
+                    <div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-handle">you@example.com</div>
+                    </div>
+                </a>
+                <a href="https://linkedin.com/in/yourhandle" class="contact-card" target="_blank" rel="noopener">
+                    <svg class="contact-icon" ...></svg>
+                    <div>
+                        <div class="contact-label">LinkedIn</div>
+                        <div class="contact-handle">linkedin.com/in/yourhandle</div>
+                    </div>
+                </a>
+                -->
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer id="site-footer">
+    <div class="footer-inner">
+        <span>Trey Tomes · Dallas, TX</span>
+        <span>Vanilla HTML, CSS &amp; WebGL — no frameworks, no build step</span>
+    </div>
+</footer>
+
+<script>
+(function () {
+    var btns = document.querySelectorAll('.theme-btn');
+    var current = localStorage.getItem('theme') || 'system';
+
+    function apply(val) {
+        current = val;
+        if (val === 'system') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.removeItem('theme');
+        } else {
+            document.documentElement.setAttribute('data-theme', val);
+            localStorage.setItem('theme', val);
+        }
+        btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.dataset.themeVal === val ? 'true' : 'false');
+        });
+    }
+
+    btns.forEach(function (btn) {
+        btn.addEventListener('click', function () { apply(btn.dataset.themeVal); });
+    });
+
+    apply(current);
+}());
+</script>
 
 </body>
 </html>
