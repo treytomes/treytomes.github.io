@@ -1,0 +1,1 @@
+html,body{height:100%;margin:0;background:#000;overflow:hidden}#status,#restart,#about{position:fixed;z-index:10;bottom:8px;padding:8px;background:#182030;color:white;font:14px sans-serif}#status{left:8px;max-width:70vw}#restart{right:8px}#about{right:8px;top:8px;bottom:auto;font-size:11px}[data-app-state="running"] #about,[hidden]{display:none!important}
