@@ -12,7 +12,7 @@
     },
     {
       "path": "application.json",
-      "sha256": "0bc56110e78654863bce7388e814b0bad30e62e3f2169ff18a873a05d8ae67af"
+      "sha256": "1d9548fca71f531c0ae3a03d403206da531cced3b938ff00ba08067494353867"
     },
     {
       "path": "assets/fonts/cp437-8x12.atlas.json",
@@ -112,7 +112,7 @@
     },
     {
       "path": "lib/console-ui/menu.lisp",
-      "sha256": "b689a2b7cddef0233c25015070d10dfc232b166625a7b6a92d6ddeb408feebcf"
+      "sha256": "82f8e4d356aa66bc90a64281cd2306d7bc50d010b0bd6100c1b16003eda5ee32"
     },
     {
       "path": "lib/console-ui/views.lisp",
@@ -128,7 +128,7 @@
     },
     {
       "path": "lib/documentation.lisp",
-      "sha256": "0ed1ed89be50cd1c059775f18c3fa6cb4b76c25c0f075f505cf691f0d2ed2c4b"
+      "sha256": "a310a6f1b2b291cce7375288d3e8f02d6957e28c948a9e7bf4ee1eb38cc0f890"
     },
     {
       "path": "lib/format.lisp",
@@ -568,7 +568,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "3e925b14364a3cfd22411cfd6da8d67801c60400baca5871167c69e1ad4a63d2"
+      "sha256": "c1ae0bc009211c308430aca6f2afbecc22a09b7bc11351b80db1b1af1ad77f87"
     }
   ],
   "directories": [

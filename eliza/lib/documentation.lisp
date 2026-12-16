@@ -72,7 +72,7 @@
 (ui-menu-focus! "The system" procedure "(ui-menu-focus! app menu)"
   "Requires console-ui. Retain eligible focus or focus the first enabled visible menu item. No reader or nested loop.")
 (ui-menu-event! "The system" procedure "(ui-menu-event! app menu event target)"
-  "Requires console-ui. Route arrow navigation, Enter/Space activation and primary clicks using eligible menu IDs. Return an action ID or #f; never mutate item values or execute callbacks. Applications handle global shortcuts and screen transitions.")
+  "Requires console-ui. Route arrow/Home/End navigation, Enter/Space activation and primary clicks using eligible menu IDs. Return an action ID or #f; never mutate item values or execute callbacks. Applications handle global shortcuts and screen transitions.")
 (ui-draw-menu! "The system" procedure "(ui-draw-menu! app menu theme damage)"
   "Requires console-ui. Paint a framed themed menu after its background. Full/static damage restores frame/footer; focus/value damage repaints only affected controls. Choice values display a marker distinct from focus. No input acquisition.")
 (ui-release-capture! "The system" procedure "(ui-release-capture! app notify?)"

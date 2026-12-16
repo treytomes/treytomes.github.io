@@ -69,13 +69,18 @@ Requires console-ui. Retain eligible focus or focus the first enabled visible me
       (ui-focus! app (and (pair? visible) (vector-ref (caar visible) 0))))))
 (define (ui-menu-event! app menu event target)
   "(ui-menu-event! app menu event target)
-Requires console-ui. Route arrow navigation, Enter/Space activation and primary clicks using eligible menu IDs. Return an action ID or #f; never mutate item values or execute callbacks. Applications handle global shortcuts and screen transitions."
+Requires console-ui. Route arrow/Home/End navigation, Enter/Space activation and primary clicks using eligible menu IDs. Return an action ID or #f; never mutate item values or execute callbacks. Applications handle global shortcuts and screen transitions."
   (let ((kind (vector-ref event 0)) (key (vector-ref event 2)) (edge (vector-ref event 1))
         (visible (%ui-menu-visible app menu)))
     (cond
-      ((and (eq? kind 'key) (memq edge '(down repeat)) (memq key '(up down))
+      ((and (eq? kind 'key) (memq edge '(down repeat)) (memq key '(up down home end))
             (not (any (lambda (m) (memq m '(ctrl alt meta))) (vector-ref event 4))))
-       (ui-focus! app (ui-focus-next visible (ui-focus app) (eq? key 'up))) #f)
+       (ui-focus! app
+         (case key
+           ((home end) (let ((entries (if (eq? key 'end) (reverse visible) visible)))
+                         (and (pair? entries) (vector-ref (caar entries) 0))))
+           (else (ui-focus-next visible (ui-focus app) (eq? key 'up)))))
+       #f)
       ((or (eq? kind 'activate)
            (and (eq? kind 'pointer) (eq? edge 'down) (eq? (vector-ref event 6) 'primary)))
        (and (ui-find-view visible target) target))
