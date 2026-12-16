@@ -6,6 +6,7 @@ import { listenForHostKey } from '../os/host-key.js';
 import { isInterruptKey } from '../os/console.js';
 import { decodeAppBundle } from './bundle.js';
 import { createApplication } from './machine.js';
+import { createBootLog, applicationPresented } from './boot-log.js';
 
 const base = new URL('../../', import.meta.url);
 /** @param {string} path @param {number} limit */
@@ -42,10 +43,13 @@ function bounded(promise) {
   });
 }
 
-async function isolated() {
+/** @param {(text:string,state?:'pending'|'ok'|'fail')=>void} [progress] */
+async function isolated(progress = () => {}) {
+  progress('Checking browser worker isolation');
   if (!isSecureContext) throw new Error('Serve this application over HTTPS or localhost, not file://.');
   const url = new URL(location.href), retry = 'wdos-app-isolation-reload';
   if (canRunInWorker({ desktop: false })) {
+    progress('Browser worker isolation ready','ok');
     if (url.searchParams.has(retry)) {
       url.searchParams.delete(retry); history.replaceState(history.state, '', url.href);
     }
@@ -54,8 +58,10 @@ async function isolated() {
     return true;
   }
   if (!('serviceWorker' in navigator)) throw new Error('This browser cannot isolate the application worker.');
+  progress('Installing offline cache; preparing worker isolation');
   await bounded(navigator.serviceWorker.register(new URL('sw.js', base)));
   await bounded(navigator.serviceWorker.ready);
+  progress('Offline application shell activated','ok');
   if (!navigator.serviceWorker.controller) {
     await bounded(new Promise(resolve => {
       navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
@@ -65,6 +71,7 @@ async function isolated() {
   // survives that swap and bounds the retry; it grants no capability.
   if (url.searchParams.has(retry)) throw new Error('Worker isolation is unavailable. Try a current Chromium browser.');
   url.searchParams.set(retry, '1');
+  progress('Restarting this page to apply isolation headers');
   location.replace(url.href);
   return false;
 }
@@ -72,6 +79,9 @@ async function isolated() {
 export async function startApplicationPage() {
   const status = /** @type {HTMLElement} */ (document.getElementById('status'));
   const restart = /** @type {HTMLButtonElement} */ (document.getElementById('restart'));
+  const boot = createBootLog(document);
+  boot.log(`Booting ${document.title || 'application'}`);
+  boot.activity('Preparing application host…'); status.hidden = true;
   restart.addEventListener('click', () => location.reload());
   let name = document.title || 'Application';
   /** @type {ReturnType<typeof createApplication>|null} */
@@ -87,23 +97,37 @@ export async function startApplicationPage() {
   const dispose = () => {
     if (closed) return;
     closed = true; cancelAnimationFrame(frame);
+    boot.dispose();
     hostKey?.dispose(); app?.dispose(); screen?.dispose();
     window.removeEventListener('keydown', interrupt);
   };
   window.addEventListener('pagehide', dispose, { once: true });
   try {
-    if (!(await isolated())) return;
+    if (!(await isolated(boot.log))) return;
     const decoder = new TextDecoder('utf-8', { fatal: true });
+    let loaded = 0;
+    boot.log(`Loading ${COG_LIBRARY.length} standard-library files`);
+    boot.activity('Downloading application, font and compiled modules…');
+    const downloaded = (/** @type {string} */ path, /** @type {number} */ limit) =>
+      resource(path,limit).then(bytes => { boot.log(`Loaded ${path} (${Math.ceil(bytes.length / 1024)} KiB)`,'ok'); return bytes; });
     const [bundle, atlas, runtime, compiler, library] = await Promise.all([
-      resource('application.json', 25 * 1024 * 1024).then(bytes => decodeAppBundle(JSON.parse(decoder.decode(bytes)))),
-      loadFontAtlas(),
-      resource('assets/wasm/wdos-runtime.wasm', 8 * 1024 * 1024),
-      resource('assets/wasm/wdos-compiler.wasm', 8 * 1024 * 1024),
-      Promise.all(COG_LIBRARY.map(async path =>
-        /** @type {const} */ (['/' + path, decoder.decode(await resource(path, 4 * 1024 * 1024))]))),
+      downloaded('application.json', 25 * 1024 * 1024).then(async bytes => {
+        boot.log('Verifying application file sizes and SHA-256 checksums');
+        const bundle = await decodeAppBundle(JSON.parse(decoder.decode(bytes)));
+        boot.log(`Verified ${bundle.files.length} application source/data files`,'ok'); return bundle;
+      }),
+      loadFontAtlas().then(atlas => { boot.log('Font atlas ready','ok'); return atlas; }),
+      downloaded('assets/wasm/wdos-runtime.wasm', 8 * 1024 * 1024),
+      downloaded('assets/wasm/wdos-compiler.wasm', 8 * 1024 * 1024),
+      Promise.all(COG_LIBRARY.map(async path => {
+        const value = decoder.decode(await downloaded(path, 4 * 1024 * 1024));
+        boot.activity(`Standard libraries loaded: ${++loaded}/${COG_LIBRARY.length}`);
+        return /** @type {const} */ (['/' + path, value]);
+      })),
     ]);
     if (closed) return;
     name = bundle.name; document.title = name;
+    boot.log('Preparing display and readonly application filesystem');
     // Reserved Host chords never enter application input; no session Save action.
     hostKey = listenForHostKey({ target: window, actions: { c: () => { app?.machine.interrupt(); } } });
     screen = createDisplaySystem({ atlas });
@@ -111,9 +135,11 @@ export async function startApplicationPage() {
     screen.text.consoleInput.pointer.bind(screen.page.canvas);
     app = createApplication({ app: bundle, library, runtime, compiler, text: screen.text, page: screen.page,
       onFault: message => { fault = message; } });
+    boot.log('Application files mounted; compiled worker launched','ok');
+    boot.activity(`Initializing ${name} modules and data…`);
     window.addEventListener('keydown', interrupt);
     screen.start();
-    status.hidden = true; document.body.dataset.appState = 'running';
+    status.hidden = true; document.body.dataset.appState = 'starting';
     const tick = () => {
       if (closed || !app || !screen) return;
       try { app.tick(); }
@@ -121,16 +147,23 @@ export async function startApplicationPage() {
       const input = screen.text?.consoleInput.selection === 2 ? 'general' : screen.text?.inputActive ? 'line' : 'none';
       if (document.body.dataset.appInput !== input) document.body.dataset.appInput = input;
       if (fault || app.machine.status !== 'running') {
+        if (fault || app.machine.exitCode !== 0) boot.fail(fault || `${name} exited with status ${app.machine.exitCode ?? 1}`);
+        else boot.finish('Application completed');
         app.dispose(); hostKey?.dispose(); screen.text && (screen.text.cursorVisible = false);
         window.removeEventListener('keydown', interrupt);
         document.body.dataset.appState = fault || app.machine.exitCode !== 0 ? 'failed' : 'complete';
         status.textContent = fault ? `${name} stopped: ${fault}` : `${name} finished (status ${app.machine.exitCode ?? 1}).`;
         status.hidden = false; restart.hidden = false; return;
       }
+      if (document.body.dataset.appState === 'starting' && applicationPresented(screen)) {
+        boot.finish(`${name} application presentation ready`);
+        document.body.dataset.appState = 'running';
+      }
       frame = requestAnimationFrame(tick);
     };
     tick();
   } catch (error) {
+    boot.fail(error instanceof Error ? error.message : String(error));
     dispose(); document.body.dataset.appState = 'failed';
     status.textContent = `${name} could not start: ${error instanceof Error ? error.message : String(error)}`;
     status.hidden = false; restart.hidden = false;

@@ -2,6 +2,8 @@
 import { STATUS } from '../fs/status.js';
 import { SolidColorDisplay } from '../display/solid-color.js';
 import { TextDisplay } from '../display/text.js';
+import { PixelDisplay } from '../display/pixel.js';
+import { preparePixel, PIXEL_MUTATIONS, PIXEL_QUERIES } from './pixel-control.js';
 import { rgba } from '../display/color.js';
 import { createTerminalControl } from './terminal-control.js';
 
@@ -50,7 +52,7 @@ export class Graphics {
           if (size < 8 || size > packet.length - at - 4) return STATUS.invalid;
           const bytes = packet.subarray(at + 4, at + 4 + size);
           const op = new DataView(bytes.buffer, bytes.byteOffset, bytes.length).getUint32(4, true);
-          if (![0, 5, 7, 15, 16, 17, 19].includes(op)) return STATUS.invalid;
+          if (![0, 5, 7, 15, 16, 17, 19, ...PIXEL_MUTATIONS].includes(op)) return STATUS.invalid;
           effects.push(this.prepare(GRAPHICS.text, bytes));
           at += 4 + size;
         }
@@ -100,7 +102,7 @@ export class Graphics {
       effect();
       if (request === GRAPHICS.text) {
         const op = new DataView(packet.buffer, packet.byteOffset, packet.length).getUint32(4, true);
-        return [1, 4, 6, 18, 20].includes(op) ? packet.length : 0;
+        return [1, 4, 6, 18, 20, ...PIXEL_QUERIES].includes(op) ? packet.length : 0;
       }
       return [0, 1, 3, 5, 7].includes(request) ? 16 : 0;
     } catch { return STATUS.invalid; }
@@ -114,8 +116,12 @@ export class Graphics {
       const entry = this.handles.get(view.getUint32(0, true));
       if (!entry || entry.index === 3 || this.manager.generation(entry.index) !== entry.generation) throw new Error('stale display handle');
       const display = this.manager.display(entry.index);
-      if (!(display instanceof TextDisplay) || display === this.console) throw new Error('not a program text layer');
       const op = view.getUint32(4, true);
+      if (op >= 100) {
+        if (!(display instanceof PixelDisplay) || display === this.console) throw new Error('not a program pixel layer');
+        return preparePixel(display, op, packet.subarray(8));
+      }
+      if (!(display instanceof TextDisplay) || display === this.console) throw new Error('not a program text layer');
       if (![0, 1, 4, 5, 6, 7, 15, 16, 17, 18, 19, 20].includes(op)) throw new Error('invalid text operation');
       if (op === 20) {
         if (packet.length !== 16) throw new Error('invalid tab query');
@@ -150,7 +156,7 @@ export class Graphics {
       if (request === 1) return () => view.setUint32(4, manager.display(target).mode, true);
       if (request === 2) {
         const mode = view.getUint32(4, true);
-        if (mode > 2) throw new Error('mode is not implemented');
+        if (mode > 3) throw new Error('mode is not implemented');
         // Factory/layout errors occur before manager attachment changes.
         return () => {
           const display = manager.setMode(target, mode);

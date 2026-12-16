@@ -101,6 +101,8 @@ export const COG_EXAMPLES = Object.freeze([
   'docs/examples/console-drawing.lisp',
   'docs/examples/finite-frames.lisp',
   'docs/examples/program-text.lisp',
+  'docs/examples/pixel-shapes.lisp',
+  'docs/examples/pixel-points.lisp',
   'docs/examples/keyboard-inspectors.lisp',
   'docs/examples/unicode-buffer.lisp',
   'docs/examples/input-mixed-devices.lisp',

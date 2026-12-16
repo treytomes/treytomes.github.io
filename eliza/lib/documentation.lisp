@@ -337,7 +337,7 @@
 (display-mode "The system" procedure "(display-mode n)"
   "The selected layer mode as a symbol. Console layer 3 may report text, but has no graphics handle.")
 (set-display-mode! "The system" procedure "(set-display-mode! n mode)"
-  "Select off, solid-color or text for a program layer. Layer 3 is protected. A changed mode invalidates old handles; selecting the same mode preserves them. Returns no value.")
+  "Select off, solid-color, text or pixel for a program layer. Layer 3 is protected. A changed mode invalidates old handles; selecting the same mode preserves them. Pixel surfaces are limited to 4096 per axis and 4194304 pixels. Returns no value.")
 (display? "The system" procedure "(display? value)"
   "Whether value is a canonical display handle, including stale handles. Does not query the host.")
 (display-alpha "The system" procedure "(display-alpha handle)"
@@ -370,6 +370,36 @@
   "Fill a clipped program text-layer rectangle with spaces and selected colors/inverse, without moving a caret. Origins are signed 32-bit exact integers; dimensions are non-negative signed 32-bit exact integers. Empty/offscreen regions have no effects. Batched; returns no value.")
 (display-scroll! "The system" procedure "(display-scroll! handle lines)"
   "Scroll the visible program text layer by signed 32-bit exact lines: positive up, negative down. Exposed rows are spaces in selected colors/inverse; shifts at least the height clear the grid. Hidden backing cells and the console are untouched. Batched; returns no value.")
+(pixel-dimensions "The system" procedure "(pixel-dimensions handle)"
+  "Attached pixel layer's (width height) in logical buffer pixels, one per whole drawable CSS pixel, independent of DPR or text cells. Native layout keeps at least 1 per axis on zero surfaces. Resize preserves the overlapping top-left pixels, not hidden cropped pixels. Query delivers earlier drawing/errors.")
+(pen-color "The system" procedure "(pen-color handle)"
+  "Attached pixel layer's pen as a fresh immutable canonical color record; initially opaque white. Independent of console/text style, layer alpha and clear!. Query delivers earlier drawing/errors. Pure colors can be saved; opaque handles cannot.")
+(set-pen-color! "The system" procedure "(set-pen-color! handle color)"
+  "Select an immutable standard color for future pixel primitives without recoloring pixels. Per-call colors never change the pen. Batched; returns no value.")
+(pixel "The system" procedure "(pixel handle x y)"
+  "Snapshot of one pixel as a fresh immutable standard RGBA color, or #f outside the buffer. Coordinates are signed 32-bit exact integers, x then y from top-left. Query delivers earlier drawing/errors; source-over stored alpha is returned, not multiplied by whole-layer alpha.")
+(set-pixel! "The system" procedure "(set-pixel! handle x y [color])"
+  "Blend one pixel with the current pen or optional standard color. Signed 32-bit exact coordinates; offscreen writes do nothing. Native source-over preserves buffer alpha; per-call colors do not change the pen. Batched; returns no value.")
+(draw-line "The system" procedure "(draw-line handle x0 y0 x1 y1 [color])"
+  "Native inclusive Bresenham line with pen or optional standard color. Signed 32-bit exact coordinates, maximum axis span 65536 pixels; offscreen visits are skipped, not a new clipped raster. Batched; returns no value.")
+(draw-rect "The system" procedure "(draw-rect handle x0 y0 x1 y1 [color])"
+  "Native rectangle outline between opposite inclusive corners in either order, not width/height. Bounds clip before outlining, so crossing an edge outlines the clipped rectangle. Repeated corner visits blend repeatedly. Signed 32-bit exact coordinates, pen or optional standard color. Batched; returns no value.")
+(fill-rect "The system" procedure "(fill-rect handle x0 y0 x1 y1 [color])"
+  "Native filled rectangle between opposite inclusive corners in either order. Signed 32-bit exact coordinates, clipped bounds and source-over pen or optional standard color. Batched; returns no value.")
+(draw-poly "The system" procedure "(draw-poly handle vertices [color])"
+  "Native closed polygon outline; proper list or vector of at most 128 exact x/y pairs (each list or vector). All signed 32-bit coordinates and colors validate before effects, including invisible vertices. Native vertices clamp to the buffer, not geometric polygon clipping; repeated visits blend repeatedly. Empty is a no-op, one vertex plots, two traverse both directions. Batched; returns no value.")
+(fill-poly "The system" procedure "(fill-poly handle vertices [color])"
+  "Native even-odd polygon fill sampled at pixel centres after clamping vertices to the buffer. Same complete validation, at most 128 list/vector x/y pairs and pen/optional-color rules as draw-poly. Fewer than three vertices use the outline. Batched; returns no value.")
+(draw-ellipse "The system" procedure "(draw-ellipse handle x0 y0 x1 y1 [color])"
+  "Native ellipse outline in clipped opposite inclusive corner bounds, either order. Clipping changes the ellipse bounds, not just visibility. Degenerate radii plot the rounded centre; repeated outline visits blend repeatedly. Signed 32-bit exact coordinates and pen or optional standard color. Batched; returns no value.")
+(fill-ellipse "The system" procedure "(fill-ellipse handle x0 y0 x1 y1 [color])"
+  "Native filled ellipse in clipped opposite inclusive corner bounds, either order, using the pen or optional standard color. Degenerate radii plot the rounded centre. Signed 32-bit exact coordinates. Batched; returns no value.")
+(clear! "The system" procedure "(clear! handle [color])"
+  "Replace every pixel with transparent RGBA zero by default, or an optional standard color; does not blend or change the pen. Pixel-only, not the console clear alias. Does not resize or change layer alpha. Batched; returns no value.")
+(scroll-x! "The system" procedure "(scroll-x! handle amount)"
+  "Move pixel contents right for positive signed 32-bit exact amount, left for negative. Exposed pixels become transparent RGBA zero; shifts at least the width clear the buffer. Does not change the pen or layer alpha. Batched; returns no value.")
+(scroll-y! "The system" procedure "(scroll-y! handle amount)"
+  "Move pixel contents down for positive signed 32-bit exact amount, up for negative. Exposed pixels become transparent RGBA zero; shifts at least the height clear the buffer. Does not change the pen or layer alpha. Batched; returns no value.")
 (console-position "The system" procedure "(console-position)"
   "The console caret as (column row), zero-based. A column equal to the width means the next character wraps.")
 (set-console-position! "The system" procedure "(set-console-position! column row)"

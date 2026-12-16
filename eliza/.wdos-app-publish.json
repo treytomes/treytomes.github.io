@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "app.css",
-      "sha256": "5b03f9c04d909a511165b4809d22304bd547b682a6ad343d09aafce2f6d8a16e"
+      "sha256": "929f000fe609a04024bdae5183500109343401ddc70b8734ab13117296e21e09"
     },
     {
       "path": "app.js",
@@ -28,7 +28,7 @@
     },
     {
       "path": "assets/wasm/wdos-runtime.wasm",
-      "sha256": "40393f1e6743efe47777332c5892e25fe051445a0543428de817df4dc0000559"
+      "sha256": "82a87caff6418a4aafbab71a4d9ee47b34d2d5eeceaeab264f56108f4ba5413d"
     },
     {
       "path": "icons/icon-192.png",
@@ -40,7 +40,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "c452c40982094c9dc5379805c08bc74ba0d396d00a1c8637b5f5f3d51f6b8003"
+      "sha256": "c71a9410ee295986065c1aa4442b1b5fd175929fc5149b669b793189e7720d85"
     },
     {
       "path": "lib/audio-synth.lisp",
@@ -68,7 +68,7 @@
     },
     {
       "path": "lib/compiler/runtime.lisp",
-      "sha256": "3b0652f3cae8ae073e46b8706d12520f6cea7610d26ac1bdf25892986ff7dca0"
+      "sha256": "a4ba6df1dde9a12f03fd0bbdbda5bb67e105c7aecf09534f6fb6f140b7a9f671"
     },
     {
       "path": "lib/compiler/syntax-rules.lisp",
@@ -124,11 +124,11 @@
     },
     {
       "path": "lib/display.lisp",
-      "sha256": "14eb04390e69bb8dcb8f21c374456baa821f2acb292aec0be6ad755f1a3d6a83"
+      "sha256": "35c388e3f9c0cd2863186eb852cc32e6c92d965577febc32c83457c91cb22d20"
     },
     {
       "path": "lib/documentation.lisp",
-      "sha256": "a310a6f1b2b291cce7375288d3e8f02d6957e28c948a9e7bf4ee1eb38cc0f890"
+      "sha256": "cf31238585f5ec23254f51d23b33d898978a16b418b332d79b841f188929f837"
     },
     {
       "path": "lib/format.lisp",
@@ -223,6 +223,10 @@
       "sha256": "7cf009779becfcc2a17118c655f3d89ca00e9025ce4d99527e13a3397360803b"
     },
     {
+      "path": "src/app/boot-log.js",
+      "sha256": "ed44ca79e111e0fa4dafd78da13d9b5544f77aadc4b30c173e3e8f7f98da8da2"
+    },
+    {
       "path": "src/app/bundle.js",
       "sha256": "fbc5d2ca969fb84d2fe3c074d0062638266a95eb7ae011b89890fcdba1f0993c"
     },
@@ -232,7 +236,7 @@
     },
     {
       "path": "src/app/page.js",
-      "sha256": "28505da93d9950734d0f1a0343c7f88f44a25dd8269f74c7e64f06a1fe622c16"
+      "sha256": "9edbc351b62562cca57cb686335ef61ffae0afef8e5d197f8e8ecced75f00b75"
     },
     {
       "path": "src/cog/builtins.js",
@@ -256,7 +260,7 @@
     },
     {
       "path": "src/cog/kernel.js",
-      "sha256": "48e4ad3297d128c89bda8adac97cd0f5dc5c3f888420e641a6c3faf52942ae2f"
+      "sha256": "30dde9a6f5fa91ad38b1141cb4e946ec54541df95e76487aa0d84c2e1f8b4dd9"
     },
     {
       "path": "src/cog/numbers.js",
@@ -280,7 +284,7 @@
     },
     {
       "path": "src/cog/system.js",
-      "sha256": "de7e08b6ca46b1c2bea9ec24be36f995261cca6914d8d4c84503305333dba710"
+      "sha256": "f8cc6149075708a2faf3f8c8a98dae38b3a34e8c164c0b62bf894ac68c5d599a"
     },
     {
       "path": "src/cog/utilities.js",
@@ -328,7 +332,7 @@
     },
     {
       "path": "src/display/pixel.js",
-      "sha256": "67c5d11929b0679f9ea7404623a0c761a265e7752cadc67c5a167ddb0d48f3bb"
+      "sha256": "ad109199216500a58a1d2d0793ebd23a95f759df5259639042324974101ac88e"
     },
     {
       "path": "src/display/solid-color.js",
@@ -488,7 +492,7 @@
     },
     {
       "path": "src/os/graphics.js",
-      "sha256": "9f6eab050e08dc9847ec5cef01932b1c737bae8c594be2037c701f7c1baa7e7d"
+      "sha256": "13bdcff18209acba7d689b700e5a383bdcf87e24c011bebf92865f20514513af"
     },
     {
       "path": "src/os/home.js",
@@ -521,6 +525,10 @@
     {
       "path": "src/os/native.js",
       "sha256": "11fc8ae47c087dc903f0fbfbd9b0e496acf2236328f82bfa7e9d0e8a568ae18e"
+    },
+    {
+      "path": "src/os/pixel-control.js",
+      "sha256": "b2982c672baa01f5f0b2ec72f45b35bac6061e10e7f98e594134c456d9951125"
     },
     {
       "path": "src/os/prompt-command.js",
@@ -564,11 +572,11 @@
     },
     {
       "path": "src/wasm/repl-worker.js",
-      "sha256": "0dc9b0d92d3a345ed1fe3d40d4d2c74658253663ddf6a9572bededad89c4619d"
+      "sha256": "a6c52f0602a9e3a4e8eeb3ee187dbd7084bdf2384557951d335ecf450cf945ac"
     },
     {
       "path": "sw.js",
-      "sha256": "c1ae0bc009211c308430aca6f2afbecc22a09b7bc11351b80db1b1af1ad77f87"
+      "sha256": "52ba79c703c5e17b5e8f48419ff6953e0ef28613b238392afb349b29d9462ec6"
     }
   ],
   "directories": [

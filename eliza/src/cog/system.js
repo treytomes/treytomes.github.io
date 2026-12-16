@@ -820,11 +820,11 @@ export class HostFiles {
     return request === 3 ? view.getFloat64(8, true) : BigInt(view.getUint32(4, true));
   }
 
-  /** @param {number} target borrowed ID @param {number} operation text operation
+  /** @param {number} target borrowed ID @param {number} operation text/pixel operation
    * @param {import('./values.js').Value} value byte vector @returns {import('./values.js').Value} byte reply */
   graphicsTextCall(target, operation, value) {
     if (!Array.isArray(value) || value.some((v) => typeof v !== 'bigint' || v < 0n || v > 255n) || value.length > 1100) throw new CogError('graphics: invalid text packet');
-    const mutation = [0, 5, 7, 15, 16, 17, 19].includes(operation);
+    const mutation = [0, 5, 7, 15, 16, 17, 19, 100, 103, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114].includes(operation);
     if (!mutation) this.flushConsole();
     const packet = new Uint8Array(8 + value.length);
     const view = new DataView(packet.buffer);
@@ -836,8 +836,8 @@ export class HostFiles {
     this.#beforeControl(!this.#stuck && entry?.number === SYSCALL.graphics && entry.args[0] === op);
     this.#host.memory.writeBytes(this.#dataAt, packet);
     const status = this.#call(SYSCALL.graphics, op, this.#dataAt, packet.length);
-    if (status < 0) throw new CogError('graphics: protected, stale or invalid text display request');
-    if (status !== (mutation ? 0 : packet.length)) throw new CogError('graphics: invalid text display reply');
+    if (status < 0) throw new CogError('graphics: protected, stale or invalid drawing display request');
+    if (status !== (mutation ? 0 : packet.length)) throw new CogError('graphics: invalid drawing display reply');
     return mutation ? UNSPECIFIED : [...this.#host.memory.readBytes(this.#dataAt + 8, value.length)].map(BigInt);
   }
 
@@ -1129,7 +1129,12 @@ export function installSystem(interp, files) {
     return BigInt(files.audioWrite(Uint8Array.from(data,Number)));
   });
   interp.primitive('%graphics-call', 3, 3, ([request, target, value]) => files.graphicsCall(Number(request), Number(target), /** @type {import('./values.js').Value} */ (value)));
-  interp.primitive('%graphics-text-call', 3, 3, ([target, operation, value]) => files.graphicsTextCall(Number(target), Number(operation), /** @type {import('./values.js').Value} */ (value)));
+  interp.primitive('%graphics-text-call', 3, 3, ([target, operation, value]) => {
+    if (typeof target !== 'bigint' || target < 1n || target > 0xffffffffn ||
+        typeof operation !== 'bigint' || operation < 0n || operation > 0xffffffffn)
+      throw new CogError('graphics: invalid drawing target or operation');
+    return files.graphicsTextCall(Number(target), Number(operation), /** @type {import('./values.js').Value} */ (value));
+  });
   interp.defineGlobal(sym('internal-time-units-per-second'), 1000n);
   interp.primitive('get-internal-real-time', 0, 0, () => files.realTime());
   interp.primitive('display-size', 0, 0, () => files.displaySize());
