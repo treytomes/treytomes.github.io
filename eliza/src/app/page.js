@@ -59,14 +59,26 @@ async function isolated(progress = () => {}) {
   }
   if (!('serviceWorker' in navigator)) throw new Error('This browser cannot isolate the application worker.');
   progress('Installing offline cache; preparing worker isolation');
-  await bounded(navigator.serviceWorker.register(new URL('sw.js', base)));
-  await bounded(navigator.serviceWorker.ready);
-  progress('Offline application shell activated','ok');
-  if (!navigator.serviceWorker.controller) {
-    await bounded(new Promise(resolve => {
-      navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
-    }));
+  const registration = await bounded(navigator.serviceWorker.register(new URL('sw.js', base)));
+  const worker = registration.installing ?? registration.waiting ?? registration.active;
+  if (!worker) throw new Error('The application offline worker is unavailable.');
+  if (worker.state !== 'activated') {
+    /** @type {()=>void} */ let changed = () => {};
+    try {
+      await bounded(new Promise((resolve, reject) => {
+        changed = () => {
+          if (worker.state === 'activated') resolve(undefined);
+          else if (worker.state === 'redundant') reject(new Error('The application offline worker failed to activate.'));
+        };
+        worker.addEventListener('statechange', changed);
+        changed();
+      }));
+    } finally { worker.removeEventListener('statechange', changed); }
   }
+  progress('Offline application shell activated','ok');
+  // clients.claim() need not claim this document (for example during a COOP
+  // browsing-context transition). The active registration controls the next
+  // navigation and supplies isolation headers there; do not wait for a claim.
   // COOP can swap browsing contexts and discard history.state. A URL marker
   // survives that swap and bounds the retry; it grants no capability.
   if (url.searchParams.has(retry)) throw new Error('Worker isolation is unavailable. Try a current Chromium browser.');

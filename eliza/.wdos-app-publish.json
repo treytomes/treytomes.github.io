@@ -236,7 +236,7 @@
     },
     {
       "path": "src/app/page.js",
-      "sha256": "9edbc351b62562cca57cb686335ef61ffae0afef8e5d197f8e8ecced75f00b75"
+      "sha256": "bf006f93f7d8392ff9db5a6c5ed9ddd4e308344d481a864fb2801418ce78bedd"
     },
     {
       "path": "src/cog/builtins.js",
@@ -576,7 +576,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "52ba79c703c5e17b5e8f48419ff6953e0ef28613b238392afb349b29d9462ec6"
+      "sha256": "eb71eb317d1677ba3e6070b9d267981876f8161e664064787d0eca5fd389faf1"
     }
   ],
   "directories": [
